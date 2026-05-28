@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="jnoboas6.Views.vEstudiante"
+             Title="Estudiantes">
+
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="0">
+
+        <!-- Encabezado de tabla -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="80,*,*,80"
+              BackgroundColor="#FFD700"
+              Padding="8,8">
+            <Label Grid.Column="0" Text="Codigo"   FontAttributes="Bold" HorizontalOptions="Center"/>
+            <Label Grid.Column="1" Text="Nombre"   FontAttributes="Bold" HorizontalOptions="Center"/>
+            <Label Grid.Column="2" Text="Apellido" FontAttributes="Bold" HorizontalOptions="Center"/>
+            <Label Grid.Column="3" Text="Edad"     FontAttributes="Bold" HorizontalOptions="Center"/>
+        </Grid>
+
+        <!-- Filas de datos -->
+        <CollectionView Grid.Row="1" x:Name="colEstudiantes">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="80,*,*,80"
+                          Padding="8,8"
+                          BackgroundColor="White">
+                        <Label Grid.Column="0"
+                               Text="{Binding Codigo}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                               Text="{Binding Nombre}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="2"
+                               Text="{Binding Apellido}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Column="3"
+                               Text="{Binding Edad}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="1"/>
+            </CollectionView.ItemsLayout>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
